@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uk-postcode-smoothing"
+version = "0.1.0"
+description = "Lightweight UK postcode risk smoothing for insurance pricing, using Uber's H3 hex grid and actuarial credibility weighting."
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+dependencies = [
+    "h3>=4,<5",
+    "pandas>=1.5",
+    "numpy>=1.23",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+plot = ["matplotlib>=3.6"]
+
+[tool.setuptools.packages.find]
+include = ["postcode_smoothing*"]
